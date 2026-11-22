@@ -13,7 +13,7 @@ pub fn main(init: std.process.Init) !void {
     var input_arr = utils.get_input(init.gpa, bytes, '\n');
     defer input_arr.deinit(init.gpa);
 
-    for (input_arr.items) |item| {
-        std.debug.print("{s}, ", .{item});
-    }
+    // for (input_arr.items) |item| {
+    //     std.debug.print("{s}, ", .{item});
+    // }
 }
