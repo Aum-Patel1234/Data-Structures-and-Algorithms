@@ -13,8 +13,9 @@ pub fn get_file_content(init: std.process.Init) ![]const u8 {
     var args = init.minimal.args.iterate();
     // _ = args.skip(); // skip first arg
     const first_arg = args.next() orelse return error.MissingInputFile;
+    _ = first_arg;
     const file_name = args.next() orelse return error.MissingInputFile;
-    printfln("first_arg = {s},  {s}", .{ first_arg, file_name });
+    // printfln("first_arg = {s},  {s}", .{ first_arg, file_name });
 
     const content = std.Io.Dir.cwd().readFileAlloc(init.io, file_name, init.gpa, .unlimited) catch unreachable;
     return content;

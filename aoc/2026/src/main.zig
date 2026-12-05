@@ -3,6 +3,7 @@ const Io = std.Io;
 const utils = @import("utils.zig");
 const d1 = @import("d1.zig");
 const d2 = @import("d2.zig");
+const d3 = @import("d3.zig");
 
 const _2026 = @import("_2026");
 
@@ -22,9 +23,31 @@ pub fn main(init: std.process.Init) !void {
 
     // D2
     // std.debug.print("{s}", .{bytes});
-
-    utils.printfln("ans to d2 p1 = {}", .{d2.solve_d2_p1(bytes)});
+    // utils.printfln("ans to d2 p1 = {}", .{d2.solve_d2_p1(bytes)});
     // utils.printfln("ans to d2 p2 = {}", .{d2.solve_d2_p2(bytes)});
+
+    // D3
+    // utils.printfln("ans to d3 p1 = {}", .{d3.solve_d3_p1(init.gpa, "#..\n.#.\n")});
+    // const str1 =
+    //     \\#..#
+    //     \\.##.
+    //     \\.##.
+    //     \\#..#
+    // ;
+    //
+    // const str2 =
+    //     \\#.#.#
+    //     \\.....
+    //     \\#.#.#
+    //     \\.....
+    //     \\#.#.#
+    // ;
+    //
+    // utils.printfln("ans to d3 p1 = {}", .{d3.solve_d3_p1(init.gpa, str1)});
+    // utils.printfln("ans to d3 p1 = {}", .{d3.solve_d3_p1(init.gpa, str2)});
+
+    // utils.printfln("ans to d3 p1 = {}", .{d3.solve_d3_p1(init.gpa, bytes)});
+    utils.printfln("ans to d3 p2 = {}", .{d3.solve_d3_p2(init.gpa, bytes)});
 
     // for (input_arr.items) |item| {
     //     std.debug.print("{s}, ", .{item});
