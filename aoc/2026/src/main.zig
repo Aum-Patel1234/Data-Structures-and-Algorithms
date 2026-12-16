@@ -4,6 +4,7 @@ const utils = @import("utils.zig");
 const d1 = @import("d1.zig");
 const d2 = @import("d2.zig");
 const d3 = @import("d3.zig");
+const d5 = @import("d5.zig");
 
 const _2026 = @import("_2026");
 
@@ -14,8 +15,8 @@ pub fn main(init: std.process.Init) !void {
     defer init.gpa.free(bytes);
 
     // D1
-    // var input_arr = utils.get_input(init.gpa, bytes, '\n');
-    // defer input_arr.deinit(init.gpa);
+    var input_arr = utils.get_input(init.gpa, bytes, ' ');
+    defer input_arr.deinit(init.gpa);
     //
     // const ans_d1 = d1.solve_d1_p1(input_arr, init.gpa) catch unreachable;
     // const ans_d2 = d1.solve_d1_p2(input_arr, init.gpa) catch unreachable;
@@ -47,7 +48,18 @@ pub fn main(init: std.process.Init) !void {
     // utils.printfln("ans to d3 p1 = {}", .{d3.solve_d3_p1(init.gpa, str2)});
 
     // utils.printfln("ans to d3 p1 = {}", .{d3.solve_d3_p1(init.gpa, bytes)});
-    utils.printfln("ans to d3 p2 = {}", .{d3.solve_d3_p2(init.gpa, bytes)});
+    // utils.printfln("ans to d3 p2 = {}", .{d3.solve_d3_p2(init.gpa, bytes)});
+
+    // D5
+    // utils.printfln("ans to d5 p1 = {}", .{d5.solve_d4_p1(input_arr, init.gpa)});
+    var arr: std.ArrayList([]const u8) = .empty;
+
+    try arr.append(init.gpa, "[123] [oct]\n");
+    defer arr.deinit(init.gpa);
+
+    utils.printfln("ans to d5 p1 = {}", .{
+        d5.solve_d4_p1(arr, init.gpa),
+    });
 
     // for (input_arr.items) |item| {
     //     std.debug.print("{s}, ", .{item});

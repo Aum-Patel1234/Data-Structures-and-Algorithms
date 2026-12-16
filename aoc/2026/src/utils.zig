@@ -1,10 +1,10 @@
 const std = @import("std");
 
-pub fn println(str: []const u8) void {
+pub inline fn println(str: []const u8) void {
     std.debug.print("{s}\n", .{str});
 }
 
-pub fn printfln(comptime str: []const u8, args: anytype) void {
+pub inline fn printfln(comptime str: []const u8, args: anytype) void {
     std.debug.print(str ++ "\n", args);
 }
 
@@ -32,6 +32,7 @@ pub fn get_input(gpa: std.mem.Allocator, bytes: []const u8, seperator: u8) std.A
             prev_idx = i + 1;
         }
     }
+    list.append(gpa, bytes[prev_idx .. bytes.len - 1]) catch unreachable;
 
     return list;
 }
