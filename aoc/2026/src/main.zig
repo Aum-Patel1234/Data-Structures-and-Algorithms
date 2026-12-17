@@ -51,15 +51,16 @@ pub fn main(init: std.process.Init) !void {
     // utils.printfln("ans to d3 p2 = {}", .{d3.solve_d3_p2(init.gpa, bytes)});
 
     // D5
-    // utils.printfln("ans to d5 p1 = {}", .{d5.solve_d4_p1(input_arr, init.gpa)});
-    var arr: std.ArrayList([]const u8) = .empty;
-
-    try arr.append(init.gpa, "[123] [oct]\n");
-    defer arr.deinit(init.gpa);
-
-    utils.printfln("ans to d5 p1 = {}", .{
-        d5.solve_d4_p1(arr, init.gpa),
-    });
+    utils.printfln("ans to d5 p1 = {}", .{d5.solve_d4_p1(input_arr, init.gpa)});
+    // var arr: std.ArrayList([]const u8) = .empty;
+    //
+    // try arr.append(init.gpa, "[32]");
+    // try arr.append(init.gpa, "[oct]");
+    // defer arr.deinit(init.gpa);
+    //
+    // utils.printfln("ans to d5 p1 = {}", .{
+    //     d5.solve_d4_p1(arr, init.gpa),
+    // });
 
     // for (input_arr.items) |item| {
     //     std.debug.print("{s}, ", .{item});

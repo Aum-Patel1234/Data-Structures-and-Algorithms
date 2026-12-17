@@ -41,21 +41,25 @@ fn print_token_list(tokens: []const Token) void {
 }
 
 // dfs(num_token_list, ops_token_list, set, 1);
-fn dfs(num_token_list: []const Token, ops_token_list: []const Token, set: *std.AutoHashMap(i64, void), ops_idx: usize, token_consumed: usize, curr_num: i64) void {
-    // _ = num_token_list;
-    // _ = ops_token_list;
-    if (token_consumed > 3) {
-        set.put(curr_num, {}) catch unreachable;
+fn dfs(num_token_list: []const Token, ops_token_list: []const Token, set: *std.AutoHashMap(i64, void), token_consumed: usize, curr_num: i64) void {
+    set.put(curr_num, {}) catch unreachable;
+    if (token_consumed >= 3) {
         return;
     }
-    var ops_idx_local = ops_idx;
-    ops_idx_local += 1;
-    const len = num_token_list.len;
-    while (ops_idx_local < len and ops_token_list[ops_idx_local] != .EOF) {
+    // const len = num_token_list.len;
+    for (ops_token_list) |op| {
+        if (op == .EOF) break;
+
         var new_num = curr_num;
-        switch (ops_token_list[ops_idx_local]) {
+        switch (op) {
             .num => |val| {
-                new_num = new_num * 10 + val;
+                var digits: i64 = 1;
+                var temp = val;
+                while (temp >= 10) {
+                    digits += 1;
+                    temp = @divFloor(temp, 10);
+                }
+                new_num = new_num * std.math.pow(i64, 10, digits) + val;
             },
             .mul_Num => |val| {
                 new_num = new_num * val;
@@ -64,34 +68,45 @@ fn dfs(num_token_list: []const Token, ops_token_list: []const Token, set: *std.A
                 new_num = @divFloor(new_num, val);
             },
             .replace => |v| {
-                var temp: i64 = 0;
-                while (new_num > 0) {
-                    var d = @rem(new_num, 10);
-                    if (d == v.n1)
-                        d = v.n2;
-                    temp = temp * 10 + d;
-                    // new_num /= 10;
-                    new_num = @divFloor(new_num, 10);
+                if (new_num == 0 and v.n1 == 0) {
+                    new_num = v.n2;
+                } else {
+                    var temp: i64 = 0;
+                    var pow: i64 = 0;
+                    while (new_num > 0) {
+                        var d = @rem(new_num, 10);
+                        if (d == v.n1)
+                            d = v.n2;
+                        temp = std.math.pow(i64, 10, pow) * d + temp;
+                        pow += 1;
+                        // new_num /= 10;
+                        new_num = @divFloor(new_num, 10);
+                    }
+                    new_num = temp;
                 }
-                new_num = temp;
-                // std.debug.print("prev num = {}, after replacce = {}\n", .{ curr_num, new_num });
+                std.debug.print("prev num = {}, after replacce = {} (v.n1 = {}, v.n2 = {})\n", .{ curr_num, new_num, v.n1, v.n2 });
             },
             .oct => {
                 var bit: i64 = 16; // maxbits
-                const temp = curr_num;
+                var temp = new_num;
                 new_num = 0;
+
                 while (bit >= 1) {
                     bit -= 1;
                     const top = std.math.pow(i64, 8, bit); // i know i can do bit manipulation but keep simmple for nwo
-                    const diff = curr_num - top;
-                    if (diff < 0)
-                        continue;
-                    std.debug.print("\t\t\tdiff = {}, new_num = {}\n", .{ diff, new_num });
+                    // belwo commented is just stupidty idont know what i was thinkign
+                    // const diff = temp - top;
+                    // std.debug.print("diff= {}\n", .{diff});
+                    // if (diff < 0)
+                    //     continue;
                     // new_num = (new_num * 10) + (diff / 8);
-                    new_num = (new_num * 10) + @divFloor(diff, 8);
+                    const multiplier = @divFloor(temp, top);
+                    new_num = (new_num * 10) + multiplier;
+                    temp -= top * multiplier;
+                    // std.debug.print("\t\t\tdiff = {}, new_num = {}, temp = {}, top = {}, bit= {}\n", .{ diff, new_num, temp, top, bit });
                 }
-                new_num += @rem(curr_num, 8);
-                std.debug.print("\t\tcurr_num was {} and new_num = {}\n", .{ temp, new_num });
+
+                std.debug.print("\t\tcurr_num was {} and new_num = {}\n", .{ curr_num, new_num });
             },
             .bksp => {
                 new_num = @divFloor(new_num, 10);
@@ -102,8 +117,7 @@ fn dfs(num_token_list: []const Token, ops_token_list: []const Token, set: *std.A
             },
         }
 
-        ops_idx_local += 1;
-        dfs(num_token_list, ops_token_list, set, ops_idx_local, token_consumed + 1, new_num);
+        dfs(num_token_list, ops_token_list, set, token_consumed + 1, new_num);
     }
 }
 
@@ -119,7 +133,7 @@ pub fn solve_d4_p1(arr: std.ArrayList([]const u8), allocator: std.mem.Allocator)
     for (arr.items) |s| {
         const s_view = s[1 .. s.len - 1];
 
-        // std.debug.print("processing: s_view ={s}\n", .{s_view});
+        std.debug.print("processing: s_view ={s}\n", .{s_view});
         switch (s_view[0]) {
             '0'...'9' => { // 2 cases: num or replace
                 var i: usize = 0;
@@ -164,13 +178,7 @@ pub fn solve_d4_p1(arr: std.ArrayList([]const u8), allocator: std.mem.Allocator)
     }
     print_token_list(&ops_token_list);
     print_token_list(&num_token_list);
-    num_tok_idx = 0;
-    while (num_token_list[num_tok_idx] != .EOF) {
-        const num = num_token_list[num_tok_idx].num;
-        std.debug.print("num processing: {}\n", .{num});
-        dfs(&num_token_list, &ops_token_list, &set, 0, 1, num);
-        num_tok_idx += 1;
-    }
+    dfs(&num_token_list, &ops_token_list, &set, 0, 0);
     // for()
 
     var iterator = set.iterator();
