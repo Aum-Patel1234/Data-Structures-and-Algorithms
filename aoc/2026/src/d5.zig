@@ -42,10 +42,10 @@ fn print_token_list(tokens: []const Token) void {
 
 // dfs(num_token_list, ops_token_list, set, 1);
 fn dfs(num_token_list: []const Token, ops_token_list: []const Token, set: *std.AutoHashMap(i64, void), token_consumed: usize, curr_num: i64) void {
-    set.put(curr_num, {}) catch unreachable;
-    if (token_consumed >= 3) {
+    if (num_digits(curr_num) > 4 or set.contains(curr_num)) {
         return;
     }
+    set.put(curr_num, {}) catch unreachable;
     // const len = num_token_list.len;
     for (ops_token_list) |op| {
         if (op == .EOF) break;
@@ -117,8 +117,19 @@ fn dfs(num_token_list: []const Token, ops_token_list: []const Token, set: *std.A
             },
         }
 
+        // if (num_digits(new_num) > 4) {
+        //     dfs(num_token_list, ops_token_list, set, token_consumed + 1, curr_num);
+        // } else {
         dfs(num_token_list, ops_token_list, set, token_consumed + 1, new_num);
+        // }
     }
+}
+pub fn num_digits(num: i64) i64 {
+    var temp = num;
+    var digits: i64 = 0;
+    while (temp > 0) : (temp = @divFloor(temp, 10))
+        digits += 1;
+    return digits;
 }
 
 pub fn solve_d4_p1(arr: std.ArrayList([]const u8), allocator: std.mem.Allocator) i64 {

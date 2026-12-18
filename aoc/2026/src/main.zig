@@ -52,6 +52,12 @@ pub fn main(init: std.process.Init) !void {
 
     // D5
     utils.printfln("ans to d5 p1 = {}", .{d5.solve_d4_p1(input_arr, init.gpa)});
+    // utils.printfln("ans to d5 p1 = {}", .{d5.num_digits(320)});
+    // utils.printfln("ans to d5 p1 = {}", .{d5.num_digits(3)});
+    // utils.printfln("ans to d5 p1 = {}", .{d5.num_digits(32)});
+    // utils.printfln("ans to d5 p1 = {}", .{d5.num_digits(3220)});
+    // utils.printfln("ans to d5 p1 = {}", .{d5.num_digits(32022)});
+
     // var arr: std.ArrayList([]const u8) = .empty;
     //
     // try arr.append(init.gpa, "[32]");
